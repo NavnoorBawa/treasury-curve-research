@@ -1,0 +1,39 @@
+# Dependabot keeps dependencies current without flooding the repository with pull requests.
+# - Version updates come once a month, grouped into one pull request per ecosystem.
+# - A release has to be 14 days old before it is proposed, so a hijacked or broken release
+#   has time to be caught and pulled first (the 2025 tj-actions and 2026 Trivy incidents).
+# - npm major upgrades are left out of the group and arrive as their own pull requests,
+#   because they need a deliberate review.
+# Security updates skip the schedule and the wait: they open as soon as an advisory is
+# published, once Dependabot security updates are on in the repository's settings.
+version: 2
+updates:
+  - package-ecosystem: github-actions
+    directory: /
+    schedule:
+      interval: monthly
+      time: "04:00"
+      timezone: Asia/Kolkata
+    cooldown:
+      default-days: 14
+    groups:
+      actions:
+        patterns: ["*"]
+    commit-message:
+      prefix: ci
+
+  - package-ecosystem: npm
+    directory: /
+    schedule:
+      interval: monthly
+      time: "04:00"
+      timezone: Asia/Kolkata
+    cooldown:
+      default-days: 14
+    open-pull-requests-limit: 5
+    groups:
+      npm-minor-and-patch:
+        update-types: [minor, patch]
+        patterns: ["*"]
+    commit-message:
+      prefix: deps
