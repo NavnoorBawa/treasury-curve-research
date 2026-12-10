@@ -17,7 +17,9 @@ Live deployment: <https://treasury-curve-research.vercel.app>
 | Futures proxies | Hidden-by-default four-symbol reference implementation; allowlist, inverse price/yield interpretation, session normalization, and partial-feed handling asserted |
 | Production | Vercel deployment from `main`; `/api/health`, security headers, HTTPS, metadata, sitemap, social preview, and privacy-preserving Vercel Web Analytics enabled |
 
-Run the same release gate locally with `npm run verify`.
+Run the same release gate locally with `npm run verify`. GitHub Actions (`.github/workflows/ci.yml`) runs lint, type-check, a production-dependency audit, and the full `npm run verify` gate on every push to `main` and every pull request.
+
+Market data is fetched at request time, never baked into the build: `/api/yields` reads the current Treasury XML and `/api/history` reads Federal Reserve H.15 plus the newest Treasury observation, each behind a short CDN cache. Every view labels its figures with the official record date taken from that data.
 
 ## Data Source
 

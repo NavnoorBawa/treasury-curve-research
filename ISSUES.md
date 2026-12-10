@@ -27,6 +27,9 @@ Status values:
 | AUD-015 | Medium | Production accessibility | Live Market data activated an amber day-over-day spread label whose `#a86c1b` text had a 4.35:1 contrast ratio on white, below the 4.5:1 WCAG AA requirement for normal text. | Added a dedicated light-theme change-text token at `#9f6418` (4.87:1 on white) while retaining the high-contrast dark-theme token. The final production mobile Lighthouse rerun scores 100 accessibility with no contrast or other binary failures. | RESOLVED |
 | AUD-016 | Medium | Weekly research workflow | The Weekly view was fixed to the latest official week, preventing direct review of prior weekly records and their contemporaneous curve classifications. | Added previous/next navigation, a Monday date selector, latest-week reset, and canonical `week` URL state. Historical selections recalculate weekly, YTD, and year-end results from an observation-truncated dataset; deterministic tests verify normalization, future clamping, actual-only rows, and no-look-ahead forecast origins. | RESOLVED |
 | AUD-017 | Low | Local observability | The production-mode localhost preview mounted Vercel Analytics, whose deployment-only script returned 404 locally and created a Lighthouse console error. | Analytics now mounts only on HTTPS non-local hosts. The historical-week production-mode Lighthouse rerun scores 92 performance and 100 accessibility, best practices, and SEO with no failed binary audits. | RESOLVED |
+| AUD-018 | High | Dependency security | A December audit found 25 vulnerabilities in 17 packages (critical `cross-spawn`, `proxy-addr`, and `shell-quote` via the pinned `concurrently` 9.2.0; high `vite`, `fast-xml-parser`, `body-parser`, `compression`, `postcss`, and others). | Updated every dependency within its current major, replaced the `concurrently` 9.2.0 pin with `^9.2.5` (bundles patched `shell-quote` 1.12.0), and refreshed the lockfile. `npm audit` reports zero vulnerabilities; lint, type-check, build, research, and futures suites pass. | RESOLVED |
+| AUD-019 | Medium | Release automation | The repository had no CI, so the `npm run verify` release gate only ran when someone remembered to run it locally. | Added `.github/workflows/ci.yml` (`actions/checkout@v7`, `actions/setup-node@v7`, Node from `engines`) running lint, type-check, a production-dependency audit, and `npm run verify` on every push to `main` and every pull request. | RESOLVED |
+| AUD-020 | Low | Publication metadata | The sitemap carried a hardcoded `lastmod` of 2026-07-21 although the page content changes with every official observation. | Removed the hardcoded `lastmod`; `changefreq` remains `daily`. | RESOLVED |
 
 ## Verification Log
 
@@ -56,3 +59,9 @@ Status values:
 - Production release sample: Weekly and Regimes scored 98-99 performance and 100 accessibility, best practices, and SEO. After the Market contrast correction, the final production rerun scored 96 performance and 100 accessibility, best practices, and SEO with no failed binary audits.
 - Historical-week workflow: previous/next, direct-date, latest reset, canonical URL restoration, 30Y-publication-gap behavior, and 390 px layout passed without alerts or document overflow.
 - Historical-week Lighthouse: performance 92, accessibility 100, best practices 100, and SEO 100 in the local production build; no failed binary audits.
+
+### Dependency And CI Maintenance - 2026-12-10
+
+- `npm update --save` and `npm audit fix`: zero vulnerabilities (previously 25 vulnerabilities: 3 critical, 10 high, 12 moderate).
+- `npm run lint`, `npm run typecheck`, `npm run build`, `npm run verify:research`, and `npm run verify:futures`: passed locally.
+- `npm run verify:data` requires network access to home.treasury.gov and federalreserve.gov; it runs in the new GitHub Actions CI workflow.
