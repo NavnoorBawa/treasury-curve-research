@@ -35,5 +35,15 @@ updates:
       npm-minor-and-patch:
         update-types: [minor, patch]
         patterns: ["*"]
+      # vite and @vitejs/plugin-react only work at matching major versions,
+      # so their major upgrades arrive together in one pull request.
+      vite-major:
+        update-types: [major]
+        patterns: ["vite", "@vitejs/*"]
+    ignore:
+      # TypeScript 7 is held back until typescript-eslint supports it; typescript-eslint 8
+      # only accepts TypeScript below 6.1, so the upgrade fails to install.
+      - dependency-name: typescript
+        update-types: ["version-update:semver-major"]
     commit-message:
       prefix: deps
