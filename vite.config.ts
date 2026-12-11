@@ -15,9 +15,12 @@ export default defineConfig({
     chunkSizeWarningLimit: 550,
     rollupOptions: {
       output: {
-        manualChunks: {
-          react: ["react", "react-dom", "@tanstack/react-query"],
-          icons: ["lucide-react"]
+        // Vite 8 bundles with Rolldown, which only accepts manualChunks as a function.
+        manualChunks(id) {
+          if (!id.includes("node_modules")) return undefined;
+          if (/[\\/]node_modules[\\/](react[\\/]|react-dom[\\/]|@tanstack[\\/]react-query[\\/]|scheduler)/.test(id)) return "react";
+          if (/[\\/]node_modules[\\/](lucide-react[\\/])/.test(id)) return "icons";
+          return undefined;
         }
       }
     }
